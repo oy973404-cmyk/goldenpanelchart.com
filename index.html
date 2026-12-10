@@ -3,22 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GOLDEN PANEL CHART</title>
+  <title>STARGOLD PANEL CHART</title>
 
-  <!-- Browser Tab & Google Search Result Icon -->
-  <link rel="icon" type="image/png" sizes="96x96" href="https://goldenpanelchart.com/logo.png">
+  <!-- Browser Tab & Google Search Result Icon (Square PNG/ICO recommended) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="https://stargoldchart.com/logo-192.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://stargoldchart.com/logo.png">
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="shortcut icon" href="https://goldenpanelchart.com/logo.png">
-  <link rel="apple-touch-icon" href="https://goldenpanelchart.com/logo.png">
+  <link rel="shortcut icon" href="https://stargoldchart.com/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://stargoldchart.com/apple-touch-icon.png">
+  <meta name="msapplication-TileImage" content="https://stargoldchart.com/logo-192.png">
 
-  <!-- Google Search ke liye Website Name & Logo Data -->
+  <!-- Google Search ke liye Website & Organization Logo Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "GOLDEN PANEL CHAART",
-    "url": "https://goldenpanelchaart.com/",
-    "logo": "https://goldenpanelchaart.com/logo.png"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://stargoldchart.com/#website",
+        "name": "STARGOLD PANEL CHART",
+        "url": "https://stargoldchart.com/",
+        "publisher": {
+          "@id": "https://stargoldchart.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://stargoldchart.com/#organization",
+        "name": "STARGOLD PANEL CHART",
+        "url": "https://stargoldchart.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://stargoldchart.com/logo-192.png",
+          "width": 192,
+          "height": 192
+        }
+      }
+    ]
   }
   </script>
 
@@ -92,7 +113,7 @@
 
     .yellow-container {
       background-color: #fce883;
-      padding: 15px 5px 40px 5px;
+      padding: 15px 10px 40px 10px;
       min-height: 360px;
       display: flex;
       flex-direction: column;
@@ -114,17 +135,17 @@
     .btn-green { background-color: #00a800; color: white; }
     .btn-blue { background-color: #3399ff; color: #000; font-weight: bold; padding: 10px 20px; font-size: 15px; }
 
-    /* Chart Table Styling - Extremely Compact for Mobile */
+    /* Chart Table Styling - 90% Width so both sides have clear margin on mobile */
     .chart-wrapper {
-      width: 100%;
-      max-width: 100%;
+      width: 90%;
+      max-width: 440px;
       background: #ffffff;
       padding: 1px;
       border: 2px solid #87ceeb;
       border-radius: 6px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      margin: 15px 0;
+      margin: 15px auto;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     .chart-header {
@@ -133,7 +154,7 @@
       text-align: center;
       padding: 8px;
       font-weight: bold;
-      font-size: 16px;
+      font-size: 15px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px;
     }
@@ -151,7 +172,7 @@
     th, td {
       border: 1px solid #87ceeb;
       padding: 1px;
-      font-size: 10.5px;
+      font-size: 10px;
       position: relative;
       overflow: hidden;
       word-break: break-all;
@@ -161,12 +182,12 @@
       color: #000;
       font-weight: bold;
       padding: 5px 1px;
-      font-size: 11.5px;
+      font-size: 11px;
     }
     .date-cell {
       color: #000;
       font-weight: bold;
-      font-size: 8.5px;
+      font-size: 8px;
       line-height: 1.1;
       background-color: #f9f9f9;
       padding: 3px 1px;
@@ -183,11 +204,11 @@
     .pana-left, .pana-right {
       display: flex;
       flex-direction: column;
-      font-size: 7.5px;
+      font-size: 7px;
       line-height: 1.0;
     }
     .jodi-center {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: bold;
       padding: 0 1px;
     }
@@ -201,15 +222,15 @@
       font-weight: bold;
     }
     .star-cell .pana-left, .star-cell .pana-right {
-      font-size: 8.5px;
+      font-size: 8px;
       line-height: 0.95;
     }
     .star-cell .jodi-center {
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .moving-lock {
-      font-size: 15px;
+      font-size: 14px;
       animation: pulseLock 1.2s infinite ease-in-out;
       display: inline-block;
       cursor: pointer;
@@ -421,26 +442,26 @@
 
   <!-- Header -->
   <header>
-    <div class="domain-title">GOLDENPANELCHART.COM</div>
+    <div class="domain-title">STARGOLDCHART.COM</div>
     <div class="nav-bar">
       <div class="hamburger" onclick="navigateTo('page-chart')">☰</div>
-      <div class="main-heading">GOLDEN <span>PANEL CHART</span></div>
+      <div class="main-heading">STARGOLD <span>PANEL CHART</span></div>
     </div>
   </header>
 
   <!-- PAGE 1: Main Chart View -->
   <div id="page-chart" class="page active">
-    <div class="pink-banner">GOLDEN PANEL CHART</div>
+    <div class="pink-banner">STARGOLD PANEL CHART</div>
     
     <div class="description">
-      People get more from Game with a <b>GOLDEN PANEL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>GOLDEN PANEL CHART</b>.
+      People get more from Game with a <b>STARGOLD PANEL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>STARGOLD PANEL CHART</b>.
     </div>
 
     <div class="yellow-container">
       <button class="btn btn-blue" onclick="scrollToBottom()">⬇ Go to Bottom</button>
 
       <div class="chart-wrapper">
-        <div class="chart-header">GOLDEN PANEL RECORD</div>
+        <div class="chart-header">STARGOLD PANEL RECORD</div>
         <table id="panel-table">
           <colgroup>
             <col class="col-date">
@@ -612,13 +633,13 @@
   <!-- Footer -->
   <footer>
     <div class="footer-text">
-      GOLDENPANELCHART.COM<br>
+      STARGOLDCHART.COM<br>
       ALL RIGHTS RESERVED<br>
       (2023-2026)
     </div>
     <div class="footer-contact">
       Contact Admin<br>
-      admin@goldenpanelchart.com
+      admin@stargoldchart.com
     </div>
   </footer>
 
