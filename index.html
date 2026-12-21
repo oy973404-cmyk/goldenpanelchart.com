@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DAILY PANEL CHART</title>
 
-  <!-- Browser Tab & Google Search Result Icon -->
   <link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
   <link rel="icon" type="image/png" sizes="96x96" href="logo.png">
-  <link rel="icon" type="image/png" href="logo.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <meta name="msapplication-TileImage" content="logo-192.png">
 
-  <!-- Google Search ke liye Website & Organization Logo Data -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,126 +42,224 @@
   </script>
 
   <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #1e293b;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #6366f1;
+      --primary-2: #8b5cf6;
+      --accent: #06b6d4;
+      --gold: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #0f172a;
+      --text-soft: #475569;
+      --text-mute: #94a3b8;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+      --radius: 16px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Arial, sans-serif;
+      font-family: 'Poppins', 'Inter', system-ui, -apple-system, Arial, sans-serif;
     }
+
     body {
-      background-color: #ffd699;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #fdf4ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* ============ HEADER ============ */
     header {
-      background-color: #ffbe66;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 60%, var(--accent) 100%);
+      color: #fff;
       text-align: center;
-      padding: 15px 15px 10px 15px;
-      border-bottom: 1px solid #f0a848;
+      padding: 18px 16px 16px;
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.35);
+      position: relative;
+      overflow: hidden;
     }
+    header::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -70%;
+      left: -10%;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.35), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
     .domain-title {
-      color: #e60000;
-      font-weight: bold;
-      font-style: italic;
-      font-size: 21px;
-      margin-bottom: 10px;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #fff;
+      opacity: 0.92;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
     }
+
     .nav-bar {
       display: flex;
       align-items: center;
-      padding: 5px 10px;
-    }
-    .hamburger {
-      font-size: 28px;
-      cursor: pointer;
-      margin-right: 25px;
-      color: #111;
-      line-height: 1;
-    }
-    .main-heading {
-      color: #fff8e8;
-      background: linear-gradient(135deg, #5a3218, #8b5a2b);
-      font-weight: bold;
-      font-style: italic;
-      font-size: 21px;
-      padding: 9px 14px;
-      border: 1px solid #c49a62;
-      border-radius: 8px;
-      box-shadow: 0 3px 8px rgba(55, 30, 12, 0.22);
-      letter-spacing: 0.3px;
-    }
-    .main-heading span {
-      color: #ffe0a6;
-      font-style: italic;
-    }
-    .pink-banner {
-      background: linear-gradient(135deg, #5a3218, #8b5a2b);
-      color: #fff8e8;
-      text-align: center;
-      padding: 8px;
-      font-weight: bold;
-      font-size: 22px;
-      margin: 15px 0;
-      letter-spacing: 2px;
-    }
-    .description {
-      color: #555555;
-      padding: 10px 20px;
-      font-size: 13px;
-      line-height: 1.4;
-      font-weight: normal;
-      text-align: center;
-    }
-    .description b {
-      color: #000080;
-      font-weight: bold;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
     }
 
+    .hamburger {
+      font-size: 22px;
+      cursor: pointer;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 6px 12px;
+      line-height: 1;
+      transition: transform 0.15s ease, background 0.2s ease;
+      backdrop-filter: blur(6px);
+    }
+    .hamburger:hover { background: rgba(255, 255, 255, 0.28); }
+    .hamburger:active { transform: scale(0.94); }
+
+    .main-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 20px;
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .main-heading span {
+      color: #fde68a;
+      font-weight: 800;
+    }
+
+    /* ============ BANNER ============ */
+    .pink-banner {
+      text-align: center;
+      padding: 14px 12px;
+      margin: 18px 16px 0;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--gold), #f97316);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+    }
+
+    .description {
+      color: var(--text-soft);
+      padding: 14px 22px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+      font-family: 'Inter', sans-serif;
+    }
+    .description b {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ============ MAIN CONTAINER ============ */
     .yellow-container {
-      background-color: #fce883;
-      padding: 15px 10px 40px 10px;
+      padding: 18px 14px 48px;
       min-height: 360px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 6px;
     }
+
+    /* ============ BUTTONS ============ */
     .btn {
-      padding: 12px 35px;
+      font-family: 'Poppins', sans-serif;
+      padding: 13px 34px;
       border-radius: 14px;
-      font-weight: bold;
+      font-weight: 700;
       border: none;
       cursor: pointer;
-      margin: 10px 0;
-      font-size: 17px;
-      transition: transform 0.1s ease;
+      margin: 8px 0;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
     }
-    .btn:active {
-      transform: scale(0.97);
-    }
-    .btn-green { background-color: #00a800; color: white; }
-    .btn-blue { background-color: #3399ff; color: #000; font-weight: bold; padding: 10px 20px; font-size: 15px; }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { filter: brightness(1.06); }
 
-    /* Chart Table Styling - 90% Width so both sides have clear margin on mobile */
+    .btn-green {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #3b82f6, var(--primary));
+      color: #fff;
+      padding: 11px 22px;
+      font-size: 14px;
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.3);
+    }
+
+    /* ============ CHART ============ */
     .chart-wrapper {
-      width: 90%;
-      max-width: 440px;
-      background: #ead2b3;
-      padding: 1px;
-      border: 2px solid #b88a58;
-      border-radius: 6px;
+      width: 94%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      margin: 15px auto;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin: 16px auto;
+      box-shadow: var(--shadow-lg);
     }
+
     .chart-header {
-      background: linear-gradient(135deg, #5a3218, #8b5a2b);
-      color: #fff8e8;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
       text-align: center;
-      padding: 8px;
-      font-weight: bold;
+      padding: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
       font-size: 15px;
-      border-top-left-radius: 4px;
-      border-top-right-radius: 4px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
+
     table {
       width: 100%;
       table-layout: fixed;
@@ -169,32 +267,38 @@
       text-align: center;
       background: #ffffff;
     }
-    
+
     col.col-date { width: 14%; }
     col.col-day { width: 14.3%; }
 
     th, td {
-      border: 1px solid #87ceeb;
-      padding: 1px;
+      border: 1px solid #e2e8f0;
+      padding: 3px 2px;
       font-size: 10px;
       position: relative;
       overflow: hidden;
       word-break: break-all;
+      color: var(--text);
     }
+
     th.days-header {
-      background-color: #ffff00;
-      color: #000;
-      font-weight: bold;
-      padding: 5px 1px;
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      color: var(--primary);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      padding: 8px 1px;
       font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
+
     .date-cell {
-      color: #000;
-      font-weight: bold;
-      font-size: 8px;
-      line-height: 1.1;
-      background-color: #f9f9f9;
-      padding: 3px 1px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 8.5px;
+      line-height: 1.25;
+      background-color: #f8fafc;
+      padding: 4px 2px;
       word-break: normal;
     }
 
@@ -202,244 +306,331 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0px 1px;
-      font-weight: bold;
+      padding: 1px;
+      font-weight: 700;
     }
     .pana-left, .pana-right {
       display: flex;
       flex-direction: column;
       font-size: 7px;
-      line-height: 1.0;
+      line-height: 1.05;
     }
     .jodi-center {
-      font-size: 11.5px;
-      font-weight: bold;
+      font-size: 12px;
+      font-weight: 800;
       padding: 0 1px;
     }
 
-    .blk .pana-left, .blk .pana-right, .blk .jodi-center { color: #000000; }
-    .red .pana-left, .red .pana-right, .red .jodi-center { color: #cc0000 !important; }
+    .blk .pana-left, .blk .pana-right, .blk .jodi-center { color: #1e293b; }
+    .red .pana-left, .red .pana-right, .red .jodi-center { color: #dc2626 !important; }
 
-    /* Market Close Star Styling */
-    .star-cell {
-      color: #cc0000 !important;
-      font-weight: bold;
-    }
-    .star-cell .pana-left, .star-cell .pana-right {
-      font-size: 8px;
-      line-height: 0.95;
-    }
-    .star-cell .jodi-center {
-      font-size: 12px;
-    }
+    /* Market Close Star */
+    .star-cell { color: #dc2626 !important; }
+    .star-cell .pana-left, .star-cell .pana-right { font-size: 8px; line-height: 0.95; }
+    .star-cell .jodi-center { font-size: 12px; }
 
     .moving-lock {
-      font-size: 14px;
+      font-size: 15px;
       animation: pulseLock 1.2s infinite ease-in-out;
       display: inline-block;
       cursor: pointer;
+      filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.6));
     }
     @keyframes pulseLock {
       0% { transform: scale(1); }
-      50% { transform: scale(1.25); }
+      50% { transform: scale(1.28); }
       100% { transform: scale(1); }
     }
 
-    .remove-lock-heading {
-      color: #5500a8;
-      font-size: 32px;
-      font-weight: bold;
+    /* ============ FORM PAGES ============ */
+    .remove-lock-heading,
+    .charges-heading,
+    .payment-info-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .charges-heading,
+    .payment-info-heading { text-align: left; }
+
+    .charges-container,
+    .payment-info-container {
+      width: 100%;
+      max-width: 440px;
+      text-align: left;
+      padding: 24px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
     }
 
-    .charges-container {
-      width: 100%;
-      max-width: 420px;
-      text-align: left;
-      padding: 0 10px;
-    }
-    .charges-heading {
-      color: #0000b3;
-      font-size: 32px;
-      font-weight: bold;
-      margin-bottom: 30px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
     .charge-item {
-      margin-bottom: 32px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
     }
+    .charge-item:last-of-type { border-bottom: none; }
+
     .charge-text-hi {
-      font-size: 18px;
-      color: #111;
+      font-size: 16px;
+      color: var(--text);
       margin-bottom: 4px;
-      font-weight: normal;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
     }
     .charge-text-en {
-      font-size: 16px;
-      color: #222;
+      font-size: 13.5px;
+      color: var(--text-soft);
       margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
     }
     .charge-price {
-      font-size: 34px;
-      font-weight: bold;
-      color: #0000cc;
-      letter-spacing: 0.5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.3px;
     }
+
     .qr-box {
       background: #fff;
-      padding: 15px;
-      border: 4px solid #0000cc;
-      border-radius: 8px;
+      padding: 14px;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
       display: inline-block;
-      margin-top: 15px;
+      margin-top: 8px;
       text-align: center;
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.25);
     }
     .qr-box img {
       width: 100%;
-      max-width: 240px;
+      max-width: 230px;
       height: auto;
       display: block;
+      border-radius: 8px;
     }
 
-    .payment-info-container {
-      width: 100%;
-      max-width: 420px;
-      text-align: left;
-      padding: 0 10px;
-    }
-    .payment-info-heading {
-      color: #0000b3;
-      font-size: 32px;
-      font-weight: bold;
-      margin-bottom: 25px;
-    }
+    /* ============ FORM ELEMENTS ============ */
     .form-group {
       width: 100%;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       text-align: left;
     }
     .form-group label {
       display: block;
-      font-weight: normal;
-      font-size: 18px;
-      margin-bottom: 10px;
-      color: #111111;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--text-soft);
+      font-family: 'Inter', sans-serif;
     }
-    .form-group input[type="text"], 
+    .form-group input[type="text"],
     .form-group input[type="tel"] {
       width: 100%;
       padding: 14px 16px;
-      border-radius: 6px;
-      border: 1px solid #bbb;
-      background-color: #ffffff;
-      font-size: 16px;
-      color: #333;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-soft);
+      font-size: 15px;
+      color: var(--text);
       outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: 'Inter', sans-serif;
     }
-    .form-group input::placeholder {
-      color: #888888;
+    .form-group input:focus {
+      border-color: var(--primary);
+      background-color: #fff;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
     }
+    .form-group input::placeholder { color: var(--text-mute); }
+
     .file-upload-box {
-      background-color: #ffffff;
-      border: 1px solid #bbb;
-      border-radius: 6px;
-      padding: 10px;
+      background-color: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .file-upload-box input[type="file"] {
-      display: none;
-    }
+    .file-upload-box input[type="file"] { display: none; }
+
     .choose-file-btn {
-      background-color: #e6e6e6;
-      border: 1px solid #ccc;
-      padding: 8px 12px;
-      border-radius: 4px;
-      font-size: 14px;
+      background: linear-gradient(135deg, #3b82f6, var(--primary));
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      color: #333;
+      color: #fff;
+      transition: filter 0.2s ease;
+      font-family: 'Poppins', sans-serif;
     }
+    .choose-file-btn:hover { filter: brightness(1.08); }
+
     .file-chosen-text {
-      font-size: 15px;
-      color: #555;
+      font-size: 13.5px;
+      color: var(--text-soft);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: 'Inter', sans-serif;
     }
+
     .radio-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin: 15px 0 25px 0;
+      gap: 10px;
+      margin: 10px 0 22px;
     }
     .radio-stack label {
-      font-size: 22px;
-      font-weight: normal;
-      color: #000;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
       display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      transition: background 0.2s ease, border 0.2s ease, transform 0.12s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .radio-stack label:hover {
+      background: #eef2ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
     }
     .radio-stack input[type="radio"] {
       width: 20px;
       height: 20px;
-      accent-color: #000;
+      accent-color: var(--primary);
       cursor: pointer;
     }
 
+    /* ============ TIMER ============ */
     .timer-container {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       text-align: center;
-      padding: 10px;
+      padding: 30px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
     }
     .timer-instruction {
-      font-size: 20px;
-      color: #5500a8;
-      font-weight: bold;
-      line-height: 1.4;
-      margin-bottom: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 22px;
     }
     .timer-title {
-      font-size: 26px;
-      color: #444;
-      margin-bottom: 15px;
-      font-weight: normal;
+      font-size: 18px;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+      font-family: 'Inter', sans-serif;
     }
     .timer-clock {
+      font-family: 'Poppins', sans-serif;
       font-size: 64px;
-      font-weight: bold;
-      color: #111;
-      margin: 15px 0 35px 0;
-      letter-spacing: 2px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 12px 0 32px;
+      letter-spacing: 3px;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    footer {
-      background-color: #ffbe66;
+    /* ============ SUCCESS ============ */
+    .success-card {
+      background: var(--surface);
+      padding: 34px 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      max-width: 420px;
+      margin: 0 auto;
       text-align: center;
-      padding: 28px 15px;
-      margin-top: 14px;
+    }
+    .success-card .tick {
+      font-size: 54px;
+      color: var(--success);
+      margin-bottom: 14px;
+      filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.5));
+    }
+    .success-card .msg {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
     }
     .footer-text {
-      color: #0000cc;
-      font-style: italic;
-      font-weight: bold;
-      font-size: 16px;
-      line-height: 2.1;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 2px;
+      line-height: 2;
     }
     .footer-contact {
-      color: #0000cc;
-      font-style: italic;
-      font-weight: normal;
-      font-size: 16px;
-      line-height: 2.1;
-      margin-top: 14px;
+      font-family: 'Inter', sans-serif;
+      color: #e0e7ff;
+      font-size: 14px;
+      line-height: 2;
+      margin-top: 10px;
+    }
+    .footer-contact a {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 600;
     }
 
+    /* ============ PAGE SWITCH ============ */
     .page { display: none; }
-    .page.active { display: block; }
+    .page.active { display: block; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 400px) {
+      .main-heading { font-size: 15px; padding: 8px 12px; }
+      .pink-banner { font-size: 15px; letter-spacing: 2px; }
+      .timer-clock { font-size: 52px; }
+      .charge-price { font-size: 28px; }
+      .remove-lock-heading,
+      .charges-heading,
+      .payment-info-heading { font-size: 24px; }
+    }
   </style>
 </head>
 <body>
@@ -456,7 +647,7 @@
   <!-- PAGE 1: Main Chart View -->
   <div id="page-chart" class="page active">
     <div class="pink-banner">★ DAILY PANEL CHART ★</div>
-    
+
     <div class="description">
       People get more from Game with a <b>DAILY PANEL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>DAILY PANEL CHART</b>.
     </div>
@@ -489,7 +680,7 @@
           </thead>
           <tbody id="chart-body">
             <tr>
-              <td colspan="7" style="padding: 25px; font-weight: bold; color: #000080;">
+              <td colspan="7" style="padding: 25px; font-weight: bold; color: #6366f1;">
                 Loading Chart Data from Sheet...
               </td>
             </tr>
@@ -507,7 +698,7 @@
     <div class="yellow-container">
       <div class="remove-lock-heading">Remove Lock 🔑</div>
 
-      <form id="remove-lock-form" onsubmit="submitRemoveLock(event)" style="width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center;">
+      <form id="remove-lock-form" onsubmit="submitRemoveLock(event)" style="width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center;">
         <div class="form-group">
           <label for="rlName">Name*</label>
           <input type="text" id="rlName" placeholder="Your name" required>
@@ -548,13 +739,13 @@
           <div class="charge-price">₹ 1,900 /-</div>
         </div>
 
-        <div style="text-align: center; margin-top: 25px;">
+        <div style="text-align: center; margin-top: 10px;">
           <div class="qr-box">
             <img src="paytm-png.jpeg" alt="Payment QR Code">
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 30px;">
+        <div style="text-align: center; margin-top: 28px;">
           <button class="btn btn-green" onclick="navigateTo('page-payment-info')">Next: Payment Info ➔</button>
           <br>
           <button class="btn btn-blue" onclick="navigateTo('page-remove-lock')" style="margin-top: 10px;">⬅ Back</button>
@@ -587,15 +778,9 @@
           <div class="form-group">
             <label>Select Unlock Days (दिन को चुनें)*</label>
             <div class="radio-stack">
-              <label>
-                <input type="radio" name="unlockDays" value="30" required> 30 Day
-              </label>
-              <label>
-                <input type="radio" name="unlockDays" value="10"> 10 Day
-              </label>
-              <label>
-                <input type="radio" name="unlockDays" value="3"> 3 Day
-              </label>
+              <label><input type="radio" name="unlockDays" value="30" required> 30 Day</label>
+              <label><input type="radio" name="unlockDays" value="10"> 10 Day</label>
+              <label><input type="radio" name="unlockDays" value="3"> 3 Day</label>
             </div>
           </div>
 
@@ -615,7 +800,6 @@
         <div class="timer-instruction">After Verification is Complete Click On Submit Button</div>
         <div class="timer-title">Please wait for verification</div>
         <div class="timer-clock" id="countdown-clock">02:00</div>
-
         <button type="button" class="btn btn-green" onclick="finishTimerSubmission()">Submit</button>
       </div>
     </div>
@@ -623,10 +807,10 @@
 
   <!-- PAGE 6: Success / Final Completion Message -->
   <div id="page-success" class="page">
-    <div class="yellow-container" style="text-align: center; padding-top: 40px;">
-      <div style="background: #fff; padding: 30px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: 0 auto;">
-        <div style="font-size: 50px; color: #00a800; margin-bottom: 15px;">✔</div>
-        <div style="font-size: 18px; font-weight: bold; color: #000080; line-height: 1.6; margin-bottom: 25px;">
+    <div class="yellow-container" style="padding-top: 40px;">
+      <div class="success-card">
+        <div class="tick">✔</div>
+        <div class="msg">
           Thank you, apka payment safal raha. Admin dwara check karne ke baad lock remove kar diya jayega.
         </div>
         <button class="btn btn-green" onclick="navigateTo('page-chart')" style="padding: 10px 25px; font-size: 15px;">Return to Chart</button>
@@ -643,7 +827,7 @@
     </div>
     <div class="footer-contact">
       Contact Admin<br>
-      admin@dailypanelchart.com
+      <a href="mailto:admin@dailypanelchart.com">admin@dailypanelchart.com</a>
     </div>
   </footer>
 
@@ -663,9 +847,7 @@
     }
 
     function isRedCell(jodi, leftPana, rightPana) {
-      if (jodi.includes("*") || leftPana.includes("*") || rightPana.includes("*")) {
-        return true;
-      }
+      if (jodi.includes("*") || leftPana.includes("*") || rightPana.includes("*")) return true;
       const clean = jodi.trim();
       if (clean.length !== 2 || isNaN(clean)) return false;
       const d1 = parseInt(clean[0], 10);
@@ -720,9 +902,7 @@
         const res = await fetch(exportUrl, { cache: "no-store" });
         if (res.ok) {
           const txt = await res.text();
-          if (txt && !txt.trim().startsWith("<!DOCTYPE html")) {
-            return txt;
-          }
+          if (txt && !txt.trim().startsWith("<!DOCTYPE html")) return txt;
         }
       } catch (e) {
         console.warn("Direct export failed, trying gviz fallback...");
@@ -759,7 +939,7 @@
         }
 
         if (validRows.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" style="padding:20px; color:#cc0000;">No records found in Sheet1.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" style="padding:20px; color:#dc2626;">No records found in Sheet1.</td></tr>`;
           return;
         }
 
@@ -770,9 +950,7 @@
           let rowHasData = false;
           for (let d = 0; d < 6; d++) {
             const cell = validRows[r].days[d];
-            if (cell.leftPana !== "" || cell.jodi !== "" || cell.rightPana !== "") {
-              rowHasData = true;
-            }
+            if (cell.leftPana !== "" || cell.jodi !== "" || cell.rightPana !== "") rowHasData = true;
           }
           if (rowHasData) {
             lastFilledRow = r;
@@ -864,7 +1042,7 @@
         console.error("Error fetching Google Sheet:", error);
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" style="padding: 20px; color: #cc0000; font-weight: bold;">
+            <td colspan="7" style="padding: 20px; color: #dc2626; font-weight: bold;">
               Data load nahi ho paya. Kripya check karein ki Google Sheet "Anyone with the link can view" par set hai.
             </td>
           </tr>
